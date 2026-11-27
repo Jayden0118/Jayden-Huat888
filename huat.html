@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你好，我是 Jayden</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fff8e7;--ink:#1d1a16;--y:#ffd23f;--p:#ff6b9a;--g:#3ddc97;--b:#4d7cff;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",sans-serif;line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+  h1,h2,.fun{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400}
+  .card{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:24px;margin-bottom:28px}
+  .hero{text-align:center;background:var(--y)}
+  .avatar{width:120px;height:120px;border-radius:50%;border:3px solid var(--ink);background:#fff;margin:0 auto 14px;display:grid;place-items:center;font-size:64px;cursor:pointer;transition:transform .3s;user-select:none}
+  .avatar:hover{transform:rotate(-12deg) scale(1.08)}
+  .hero h1{font-size:44px;line-height:1.2}
+  .hero p{font-size:18px;margin-top:6px}
+  .tag{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:3px 12px;font-size:13px;margin:10px 4px 0}
+  h2{font-size:28px;margin-bottom:14px}
+  .stat{margin:12px 0}
+  .stat .top{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+  .bar{height:16px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:#f1ece0;margin-top:4px}
+  .bar i{display:block;height:100%;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .stat small{color:#6b6458}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .skill{border:2px solid var(--ink);border-radius:14px;padding:14px;background:#fff}
+  .skill b{font-size:26px;display:block}
+  .faq details{border-bottom:2px dashed #d9d1c0;padding:12px 0}
+  .faq summary{cursor:pointer;font-weight:700;list-style:none}
+  .faq summary::before{content:"🤔 ";}
+  .faq details[open] summary::before{content:"💡 ";}
+  .faq p{margin-top:8px;color:#4a443b}
+  .btn{font-family:inherit;font-weight:900;font-size:17px;background:var(--p);color:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:12px 22px;cursor:pointer}
+  .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+  .fact{min-height:56px;font-size:18px;margin-top:16px;font-weight:700}
+  .contact{text-align:center;background:var(--g)}
+  .contact .big{font-size:24px;margin:8px 0 16px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;transition:transform .3s;z-index:9}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  footer{text-align:center;font-size:13px;color:#8a8273}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="card hero">
+    <div class="avatar" id="avatar" title="戳我">😎</div>
+    <h1>你好，我是 Jayden</h1>
+    <p>CPT Training 培训顾问 · 专业帮老板把 HRD 拿回来 💰</p>
+    <span class="tag">HRD Corp 认证话痨</span>
+    <span class="tag">WhatsApp 秒回选手</span>
+    <span class="tag">ERP 键盘侠</span>
+  </section>
+
+  <section class="card">
+    <h2>📊 个人属性面板</h2>
+    <div class="stat"><div class="top"><span>WhatsApp 回复速度</span><span>99%</span></div><div class="bar"><i style="background:var(--g)" data-w="99"></i></div><small>吃饭、洗澡、做梦都在回</small></div>
+    <div class="stat"><div class="top"><span>讲 "这个可以 claim HRD 的"</span><span>每天 47 次</span></div><div class="bar"><i style="background:var(--y)" data-w="94"></i></div><small>已成口头禅，跟妈妈讲话也会讲</small></div>
+    <div class="stat"><div class="top"><span>ERP 打字手速</span><span>超神</span></div><div class="bar"><i style="background:var(--b)" data-w="88"></i></div><small>My Leads 看到我都会怕</small></div>
+    <div class="stat"><div class="top"><span>拒绝客户的能力</span><span>3%</span></div><div class="bar"><i style="background:var(--p)" data-w="3"></i></div><small>客户问能不能帮忙，答案永远是「可以可以」</small></div>
+  </section>
+
+  <section class="card">
+    <h2>🛠 我能帮你做什么</h2>
+    <div class="grid">
+      <div class="skill"><b>🎓</b>帮公司找对的培训课程，员工变强，老板变开心</div>
+      <div class="skill"><b>💸</b>HRD Corp 申请一条龙，钱不用白白放着发霉</div>
+      <div class="skill"><b>📱</b>WhatsApp 一问就答，比你的外卖还快</div>
+    </div>
+  </section>
+
+  <section class="card faq">
+    <h2>❓ 常见问题</h2>
+    <details><summary>Jayden 你几点下班？</summary><p>理论上 6 点。实际上，客户还在线，我就还在线。</p></details>
+    <details><summary>你的手机电量为什么永远 10%？</summary><p>因为 WhatsApp 一直在响，充电速度追不上 leads 进来的速度。</p></details>
+    <details><summary>你会不会一直 follow up 我？</summary><p>不会一直……只是会「刚好路过」你的对话框几次而已 😇</p></details>
+    <details><summary>HRD 到底是什么？</summary><p>就是公司每个月交的钱，可以拿回来做培训。不用就浪费，用了就赚到。详细的？WhatsApp 我，十分钟讲清楚。</p></details>
+  </section>
+
+  <section class="card" style="text-align:center">
+    <h2>🎲 Jayden 冷知识</h2>
+    <button class="btn" id="factBtn">再来一个！</button>
+    <div class="fact fun" id="fact">按上面的按钮，解锁隐藏 Jayden</div>
+  </section>
+
+  <section class="card contact">
+    <h2>📞 找我？很简单</h2>
+    <p class="big fun">WhatsApp 我就对了</p>
+    <button class="btn" id="hireBtn" style="background:var(--b)">我要找 Jayden 聊培训</button>
+  </section>
+
+  <footer>© Jayden · 本页面 100% 可以 claim 笑声（不能 claim HRD）</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  const facts=[
+    "我存客户 contact 有一套命名规则，比我自己的人生还整齐 📇",
+    "梦里也在 key ERP，醒来手指还在动 ⌨️",
+    "听到「Corp」两个字会自动抬头 👀",
+    "人生目标：让每一分 HRD 都找到好归宿 💍",
+    "WhatsApp 蓝色双勾是我的爱好，不是工作 ✔️✔️",
+    "最怕的三个字：「再看看」😭",
+    "最爱的三个字：「可以 claim」🥳",
+    "手机 notification 声音一响，我比闹钟还清醒 ⏰"
+  ];
+  let last=-1;
+  document.getElementById('factBtn').onclick=()=>{
+    let i;do{i=Math.floor(Math.random()*facts.length)}while(i===last);last=i;
+    document.getElementById('fact').textContent=facts[i];
+  };
+  const faces=["😎","🤓","😆","🤑","🫡","🥳","😴"];let f=0;
+  document.getElementById('avatar').onclick=()=>{f=(f+1)%faces.length;document.getElementById('avatar').textContent=faces[f];toast("别戳了，我在 key leads 啦！")};
+  const msgs=["收到！Jayden 已经在打字中…","正在准备一份超详细的 proposal 📄","Jayden 的 WhatsApp 已经开始发光 ✨"];let m=0;
+  document.getElementById('hireBtn').onclick=()=>{toast(msgs[m++%msgs.length])};
+  function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2000)}
+  window.addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%'),200));
+</script>
+</body>
+</html>
