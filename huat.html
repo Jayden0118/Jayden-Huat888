@@ -44,6 +44,14 @@
   #splash .e{font-size:90px;animation:bob 1s ease-in-out infinite alternate}
   #splash h1{font-size:40px;margin:10px 0}
   #splash p{font-size:18px}
+  #splash .pbox{width:min(88vw,480px);aspect-ratio:16/9;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#000;margin-top:14px;box-shadow:5px 5px 0 var(--ink)}
+  #splash .pbox iframe{width:100%;height:100%;display:block}
+  #splash .skip{margin-top:16px;font-size:15px;text-decoration:underline;cursor:pointer}
+  #splash .mclose{display:none}
+  #splash.mini{inset:auto;left:12px;bottom:12px;width:auto;height:auto;padding:0;background:none;cursor:default}
+  #splash.mini .e,#splash.mini h1,#splash.mini p{display:none}
+  #splash.mini .pbox{width:150px;margin:0;border-radius:10px}
+  #splash.mini .mclose{display:grid;place-items:center;position:absolute;top:-12px;right:-12px;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-weight:900;cursor:pointer}
   @keyframes bob{to{transform:translateY(-12px) rotate(8deg)}}
   .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
   .avatar{overflow:hidden;position:relative}
@@ -71,7 +79,7 @@
 </style>
 </head>
 <body>
-<div id="splash"><div class="e">👋</div><h1 class="fun">欢迎来到 Jayden 的世界</h1><p>点任何地方进入 🎵（记得开声音）</p></div>
+<div id="splash"><div class="e">👋</div><h1 class="fun">欢迎来到 Jayden 的世界</h1><p>👇 按播放键进入（记得开声音 🔊）</p><div class="pbox"><div id="bgm"></div></div><p class="skip" id="skip">不听歌，直接进入 →</p><button class="mclose" id="mclose">✕</button></div>
 <div class="wrap">
 
   <section class="card hero">
@@ -134,9 +142,7 @@
   <section class="card" style="text-align:center;background:#ffe3ec">
     <h2>🎵 Jayden 的工作 BGM</h2>
     <p style="margin-bottom:14px">每次 follow up 客户，脑里都在播这首👇</p>
-    <div style="position:relative;padding-top:56.25%;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#000">
-      <div id="bgm" style="position:absolute;inset:0;width:100%;height:100%"></div>
-    </div>
+    <p class="fun" style="font-size:20px">🎶 正在左下角为你播放《我好像在哪見過你》</p>
     <p style="margin-top:12px;font-size:14px">播不了？<a href="https://youtu.be/XK0-l7tML9s?t=17" target="_blank" rel="noopener">去 YouTube 听 ▶</a></p>
   </section>
 
@@ -178,18 +184,22 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  var ytPlayer=null,wantPlay=false;
+  var ytPlayer=null;
+  var sp=document.getElementById('splash');
+  function goMini(){sp.classList.add('mini');}
   var tag=document.createElement('script');tag.src="https://www.youtube.com/iframe_api";document.head.appendChild(tag);
   window.onYouTubeIframeAPIReady=function(){
     ytPlayer=new YT.Player('bgm',{videoId:'XK0-l7tML9s',host:'https://www.youtube-nocookie.com',
       playerVars:{start:17,playsinline:1,rel:0},
-      events:{onReady:function(){if(wantPlay){ytPlayer.unMute();ytPlayer.setVolume(100);ytPlayer.seekTo(17,true);ytPlayer.playVideo();}}}});
+      events:{onStateChange:function(e){if(e.data===1)goMini();}}});
   };
-  document.getElementById('splash').onclick=function(){
-    wantPlay=true;
-    if(ytPlayer&&ytPlayer.playVideo){ytPlayer.unMute();ytPlayer.setVolume(100);ytPlayer.seekTo(17,true);ytPlayer.playVideo();}
-    this.style.opacity=0;var el=this;setTimeout(function(){el.remove()},400);
-  };
+  sp.addEventListener('click',function(e){
+    if(sp.classList.contains('mini'))return;
+    if(e.target.closest('.pbox'))return;
+    if(ytPlayer&&ytPlayer.playVideo){try{ytPlayer.unMute();ytPlayer.playVideo();}catch(_){}}
+    goMini();
+  });
+  document.getElementById('mclose').onclick=function(e){e.stopPropagation();try{ytPlayer.pauseVideo()}catch(_){}sp.style.display='none';};
   const facts=[
     "我存客户 contact 有一套命名规则，比我自己的人生还整齐 📇",
     "梦里也在 key ERP，醒来手指还在动 ⌨️",
