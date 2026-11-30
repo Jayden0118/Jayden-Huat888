@@ -135,7 +135,7 @@
     <h2>🎵 Jayden 的工作 BGM</h2>
     <p style="margin-bottom:14px">每次 follow up 客户，脑里都在播这首👇</p>
     <div style="position:relative;padding-top:56.25%;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#000">
-      <iframe id="bgm" src="https://www.youtube-nocookie.com/embed/XK0-l7tML9s?start=17" title="薛之謙《我好像在哪見過你》Official MV" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      <div id="bgm" style="position:absolute;inset:0;width:100%;height:100%"></div>
     </div>
     <p style="margin-top:12px;font-size:14px">播不了？<a href="https://youtu.be/XK0-l7tML9s?t=17" target="_blank" rel="noopener">去 YouTube 听 ▶</a></p>
   </section>
@@ -178,10 +178,17 @@
 <div class="toast" id="toast"></div>
 
 <script>
+  var ytPlayer=null,wantPlay=false;
+  var tag=document.createElement('script');tag.src="https://www.youtube.com/iframe_api";document.head.appendChild(tag);
+  window.onYouTubeIframeAPIReady=function(){
+    ytPlayer=new YT.Player('bgm',{videoId:'XK0-l7tML9s',host:'https://www.youtube-nocookie.com',
+      playerVars:{start:17,playsinline:1,rel:0},
+      events:{onReady:function(){if(wantPlay){ytPlayer.unMute();ytPlayer.setVolume(100);ytPlayer.seekTo(17,true);ytPlayer.playVideo();}}}});
+  };
   document.getElementById('splash').onclick=function(){
-    const v=document.getElementById('bgm');
-    v.src="https://www.youtube-nocookie.com/embed/XK0-l7tML9s?start=17&autoplay=1";
-    this.style.opacity=0;setTimeout(()=>this.remove(),400);
+    wantPlay=true;
+    if(ytPlayer&&ytPlayer.playVideo){ytPlayer.unMute();ytPlayer.setVolume(100);ytPlayer.seekTo(17,true);ytPlayer.playVideo();}
+    this.style.opacity=0;var el=this;setTimeout(function(){el.remove()},400);
   };
   const facts=[
     "我存客户 contact 有一套命名规则，比我自己的人生还整齐 📇",
